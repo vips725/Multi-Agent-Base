@@ -1,16 +1,14 @@
-import { PutObjectCommand } from "@aws-sdk/client-s3"
-import { s3 } from "../config/s3.js"
+import mongoose from "mongoose"
+import { Readable } from "stream"
+import { pipeline } from "stream/promises"
 
-export const uploadToS3=async (filename,buffer,contentType)=>{
- await s3.send(
-    new PutObjectCommand({
-        Bucket:process.env.AWS_BUCKET_NAME,
-        Body:buffer,
-        Key:filename,
-        ContentType:contentType
-    })
+export const bucket = () => new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: "files" })
 
- )
-
- return filename
+// same name and arguments as before, but saves to MongoDB instead of S3
+export const uploadToS3 = async (filename, buffer, contentType) => {
+    await pipeline(
+        Readable.from([buffer]),
+        bucket().openUploadStream(filename, { metadata: { contentType } })
+    )
+    return filename
 }

@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* purple theme: recolors the existing indigo and violet classes */
+@theme {
+  --color-indigo-200: #e6d6fb;
+  --color-indigo-400: #b98af0;
+  --color-indigo-500: #9b5de5;
+  --color-indigo-600: #8a4bd6;
+  --color-indigo-700: #7639c2;
+  --color-violet-400: #c39af4;
+  --color-violet-600: #8a4bd6;
+  --color-violet-700: #7639c2;
+}
+
+/* dark surfaces */
+.bg-\[\#0d0f14\] { background-color: #1c1b20 !important; }
+.bg-\[\#0f1117\], .bg-\[\#111318\] { background-color: #222127 !important; }
+.bg-\[\#1b1d24\] { background-color: #27262d !important; }
+
+/* rounder corners, like the reference */
+:root { --radius-lg: 0.9rem; --radius-xl: 1.25rem; --radius-2xl: 1.6rem; }
