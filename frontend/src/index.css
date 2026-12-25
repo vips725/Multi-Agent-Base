@@ -1,21 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap');
 @import "tailwindcss";
 
-/* purple theme: recolors the existing indigo and violet classes */
 @theme {
   --color-indigo-200: #e6d6fb;
   --color-indigo-400: #b98af0;
   --color-indigo-500: #9b5de5;
   --color-indigo-600: #8a4bd6;
   --color-indigo-700: #7639c2;
-  --color-violet-400: #c39af4;
   --color-violet-600: #8a4bd6;
   --color-violet-700: #7639c2;
 }
 
-/* dark surfaces */
-.bg-\[\#0d0f14\] { background-color: #1c1b20 !important; }
-.bg-\[\#0f1117\], .bg-\[\#111318\] { background-color: #222127 !important; }
-.bg-\[\#1b1d24\] { background-color: #27262d !important; }
+body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
 
-/* rounder corners, like the reference */
-:root { --radius-lg: 0.9rem; --radius-xl: 1.25rem; --radius-2xl: 1.6rem; }
+/* ---------- clay building blocks ---------- */
+.clay-page { background: #d8d2f6; color: #2a2140; scroll-behavior: smooth; }
+.clay, .clay-btn, .clay-dark, .clay-bubble { border-radius: 28px; }
+.clay {
+  background: #ebe7ff;
+  box-shadow: 10px 12px 24px #8b7fc455, inset -6px -6px 12px #a99be066, inset 6px 6px 12px #ffffff;
+}
+.clay-btn {
+  background: #8f5ee0; color: #fff; font-weight: 700; cursor: pointer; transition: transform .12s;
+  box-shadow: 6px 8px 16px #5b35a355, inset -5px -5px 10px #5f34a8aa, inset 5px 5px 10px #c4a4f7;
+}
+button.clay-btn:active { transform: scale(.95); }
+.clay-dark {
+  background: #2b2735; color: #f3f0ff;
+  box-shadow: 14px 18px 36px #5d4f9966, inset -8px -8px 18px #0d0b12, inset 6px 6px 14px #4b4460;
+}
+.clay-bubble { background: #3a3448; box-shadow: inset -4px -4px 9px #221e2c, inset 4px 4px 9px #554d6b; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #5f34a8; outline-offset: 3px; }
+
+/* ---------- chat screen (dark clay) ---------- */
+.chat-app { background: #211e29 !important; }
+.chat-app [class*="bg-[#0d0f14]"] { background: #27232f !important; border-color: transparent !important; }
+.chat-app [class*="bg-white/"], .chat-app [class*="bg-[#1"]:not(pre) {
+  background: #35303f !important; border-color: transparent !important; border-radius: 20px;
+  box-shadow: 4px 5px 12px #0b0a0f88, inset -3px -3px 7px #201c29, inset 3px 3px 7px #514a63;
+}
+.chat-app [class*="bg-indigo-"], .chat-app [class*="from-indigo-"] {
+  border-radius: 20px;
+  box-shadow: 4px 5px 12px #0b0a0f77, inset -3px -3px 7px #00000040, inset 3px 3px 7px #ffffff40;
+}
+.chat-app textarea { background: transparent !important; box-shadow: none !important; }

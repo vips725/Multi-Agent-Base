@@ -29,8 +29,8 @@ function Home() {
 
     if (!userData) return <Landing onLogin={googleLogin} />
 
-    return (
-        <div className='h-screen flex bg-[#0d0f14] text-white overflow-hidden'>
+        return (
+        <div className='chat-app h-screen flex bg-[#0d0f14] text-white overflow-hidden'>
             <SideBar/>
             <ChatArea/>
             <Artifact/>
