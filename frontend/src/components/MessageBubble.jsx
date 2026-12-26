@@ -26,8 +26,8 @@ function MessageBubble({ role, content, images }) {
   break-words overflow-hidden
   leading-relaxed
         ${isUser
-          ? "bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-tr-sm"
-          : " text-slate-200 rounded-tl-sm"
+          ? "bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white rounded-tr-sm shadow-lg shadow-violet-600/25"
+          : "glass text-slate-100 rounded-tl-sm"
         }`}>
 
 

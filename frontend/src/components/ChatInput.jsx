@@ -153,8 +153,8 @@ function ChatInput() {
   ]
 
   return (
-    <div className='w-full overflow-hidden px-3 md:px-5 py-4 border-t border-white/[0.06] bg-[#0d0f14]'>
-      <div className='flex flex-col gap-2 bg-white/[0.03] border border-white/[0.07] rounded-2xl px-4 pt-3.5 pb-3'>
+    <div className='w-full overflow-hidden px-3 md:px-5 py-4 bg-transparent'>
+      <div className='glass mx-auto flex max-w-3xl flex-col gap-2 rounded-[1.4rem] px-4 pt-3.5 pb-3 focus-within:border-violet-400/50 transition-colors'>
 
         <div className='flex w-[80%] gap-2 pr-2 flex-wrap'>
           {agents.map((agent) => {
@@ -178,7 +178,7 @@ function ChatInput() {
             transition-all
 
             ${isActive
-                    ? "bg-gradient-to-r from-indigo-500 to-violet-600 text-white border-transparent shadow-[0_1px_8px_rgba(99,102,241,.35)]"
+                    ? "bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white border-transparent shadow-[0_4px_16px_rgba(168,85,247,.45)]"
                     : "bg-white/[0.03] text-slate-400 border-white/[0.06] hover:bg-white/[0.07]"
                   }
           `}>
@@ -228,7 +228,7 @@ function ChatInput() {
 
 
         <textarea
-          placeholder='Ask Anything...'
+          placeholder='Message CortexAI…'
           onChange={(e) => setValue(e.target.value)}
           value={value}
           className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
@@ -256,7 +256,7 @@ function ChatInput() {
           <button
             disabled={!value && isLoading}
             onClick={handleSendMessage}
-            className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "bg-linear-to-br from-indigo-500 to-violet-700 hover:opacity-90 text-white" : "bg-white/[0.05] text-slate-600 cursor-not-allowed"}`}>
+            className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "glow-btn text-white" : "bg-white/[0.05] text-slate-600 cursor-not-allowed"}`}>
           <Send size={15} />
         </button>
       </div>

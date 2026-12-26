@@ -35,7 +35,7 @@ function SideBar() {
 
     if (collapsed) {
         return (
-            <div className='hidden lg:flex flex-col items-center w-[56px] h-screen bg-[#0d0f14] border-r border-white/[0.06] py-4 gap-1 shrink-0'>
+            <div className='hidden lg:flex flex-col items-center w-[56px] h-screen bg-[#0b0b14]/80 backdrop-blur-xl border-r border-white/[0.07] py-4 gap-1 shrink-0'>
                 <button className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer mb-1'
                     onClick={() => setCollapsed(false)}
                 >
@@ -107,7 +107,7 @@ function SideBar() {
 
         <div className={` fixed lg:static inset-y-0 left-0 z-50
         w-[270px] h-screen shrink-0
-        bg-[#0d0f14] border-r border-white/[0.06]
+        bg-[#0b0b14]/90 backdrop-blur-xl border-r border-white/[0.07] shadow-2xl shadow-black/50
         transition-transform duration-250
         ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
 `}
@@ -128,7 +128,7 @@ function SideBar() {
 >
                         <X/>
                     </button>
-                    <span className='text-[16px] font-semibold text-slate-100 tracking-tight flex-1'>
+                    <span className='text-[16px] font-bold text-slate-50 tracking-tight flex-1'>
                         CortexAI
                     </span>
                     <span className='text-[10px] font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full tracking-wide'>{userData?.plan || "free"}</span>
@@ -139,7 +139,7 @@ function SideBar() {
                 </div>
 
                 <div className='px-4 pt-4 pb-1'>
-                    <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-white bg-linear-to-br from-indigo-500 to-violet-700 rounded-xl py-[10px] border-none cursor-pointer hover:opacity-90 transition-opacity duration-150'
+                    <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-white glow-btn rounded-xl py-[10px] border-none cursor-pointer hover:opacity-90 transition-opacity duration-150'
                         onClick={()=>dispatch(setSelectedConversation(null))}
                     >
                         <Plus size={15} />

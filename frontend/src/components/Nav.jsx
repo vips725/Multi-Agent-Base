@@ -7,9 +7,9 @@ const {selectedConversation}=useSelector(state=>state.conversation)
 const {messages}=useSelector(state=>state.message)
   return (
 <>
-    {selectedConversation &&   <div className='h-14 flex items-center gap-2.5  px-5 border-b border-white/[0.06] bg-[#0d0f14]'>
-      <div className='flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20'>
-        <MessageSquare size={13} className="text-indigo-400"/>
+    {selectedConversation &&   <div className='h-14 flex items-center gap-2.5  px-5 border-b border-white/[0.07] bg-[#0a0a12]/70 backdrop-blur-xl'>
+      <div className='flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-600/30'>
+        <MessageSquare size={13} className="text-white"/>
       </div>
       <div className='text-[14px] font-semibold text-slate-100 tracking-tight'>
 {selectedConversation?.title || "New Chat"}
