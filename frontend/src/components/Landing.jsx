@@ -152,16 +152,30 @@ export default function Landing({ onLogin }) {
         <div className="h-[100dvh] overflow-x-hidden overflow-y-auto bg-background text-foreground">
             {/* Nav */}
             <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
-                <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
+                <div className="relative mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
                     <a href="#" className="flex items-baseline gap-2">
                         <span className="font-serif text-xl font-semibold tracking-tight sm:text-[22px]">CortexAI</span>
                         <span className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:inline">
                             multi-agent
                         </span>
                     </a>
+                    {/* VIPS — centered flex mark (mobile: absolute center) */}
+                    <a href="#" aria-label="VIPS"
+                        className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden">
+                        <span className="relative font-serif text-lg font-bold tracking-[0.35em] text-foreground transition-all duration-500 ease-out group-hover:tracking-[0.55em] group-hover:text-[#D97757]">
+                            VIPS
+                            <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-[#D97757] transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                        </span>
+                    </a>
                     <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
                         <a href="#agents" className="transition-colors hover:text-foreground">Agents</a>
                         <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
+                        <a href="#" aria-label="VIPS" className="group px-1">
+                            <span className="relative font-serif text-xl font-bold tracking-[0.35em] text-foreground transition-all duration-500 ease-out group-hover:tracking-[0.55em] group-hover:text-[#D97757]">
+                                VIPS
+                                <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-[#D97757] transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                            </span>
+                        </a>
                         <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
                     </nav>
                     <div className="flex items-center gap-2">
