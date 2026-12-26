@@ -1,4 +1,4 @@
-import { signInWithPopup } from 'firebase/auth'
+import { signInWithPopup, signOut } from 'firebase/auth'
 import { auth, googleProvider } from '../../utils/firebase'
 import api from '../../utils/axios'
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,6 +23,10 @@ function Home() {
     }
 
     const googleLogin = async () => {
+        // Drop any cached Firebase user first so login is always a
+        // fresh choice; provider prompt:'select_account' then shows
+        // Google's account chooser every time.
+        if (auth.currentUser) await signOut(auth)
         const data = await signInWithPopup(auth, googleProvider)
         const token = await data.user.getIdToken()
         await handleLogin(token)

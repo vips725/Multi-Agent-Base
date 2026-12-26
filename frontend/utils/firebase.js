@@ -18,3 +18,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig)
 export const auth=getAuth(app)
 export const googleProvider=new GoogleAuthProvider()
+// Always show Google's account chooser on login, even if an account
+// was used before / is still signed in to Google in this browser.
+googleProvider.setCustomParameters({ prompt: 'select_account' })
