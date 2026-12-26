@@ -35,15 +35,15 @@ function SideBar() {
 
     if (collapsed) {
         return (
-            <div className='hidden lg:flex flex-col items-center w-[56px] h-screen bg-[#0b0b14]/80 backdrop-blur-xl border-r border-white/[0.07] py-4 gap-1 shrink-0'>
-                <button className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer mb-1'
+            <div className='hidden lg:flex flex-col items-center w-[56px] h-screen bg-secondary/70 border-r border-border py-4 gap-1 shrink-0'>
+                <button className='flex items-center justify-center w-9 h-9 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer mb-1'
                     onClick={() => setCollapsed(false)}
                 >
                     <PanelRight />
                 </button>
 
                 <button
-                    className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer '
+                    className='flex items-center justify-center w-9 h-9 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer '
                     onClick={()=>dispatch(setSelectedConversation(null))}
                 >
                     <Plus size={17} />
@@ -55,11 +55,11 @@ function SideBar() {
                         return (
                             <div
                                 onClick={() => dispatch(setSelectedConversation(conv))}
-                                className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
-                ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
+                                className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-lg border transition-colors duration-150
+                ${isActive ? "bg-card border-border shadow-[0_1px_2px_rgba(26,25,21,0.06)]"
                                         : "bg-transparent border-transparent"}`}>
                                 <div className={`flex items-center justify-center shrink-0 w-[20px] h-[20px] rounded-lg transition-colors duration-150
-                ${isActive ? "bg-indigo-500/15 text-indigo-400" : "bg-white/[0.05] text-slate-500"}`}>
+                ${isActive ? "bg-accent/15 text-[#b85c3e]" : "bg-secondary text-muted-foreground"}`}>
                                     <MessageSquare size={13} />
                                 </div>
                                
@@ -75,13 +75,13 @@ function SideBar() {
                                     (userData?.avatar && !imageError)
                                         ?
                                         <img
-                                            className='w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25'
+                                            className='w-9 h-9 rounded-lg object-cover border-2 border-border'
                                             src={userData?.avatar}
                                             alt={"image"}
                                             onError={() => setImageError(true)} />
                                         :
-                                        <div className='w-9 h-9 rounded-[10px] bg-white/[0.06] flex items-center justify-center'>
-                                            <User size={15} className="text-slate-400" />
+                                        <div className='w-9 h-9 rounded-lg bg-secondary flex items-center justify-center'>
+                                            <User size={15} className="text-muted-foreground" />
                                         </div>
 
                                 }
@@ -97,17 +97,17 @@ function SideBar() {
     return (
         <>
          
-       <button className='lg:hidden fixed top-3.5 left-4 z-50 flex items-center justify-center w-8 h-8 rounded-lg bg-[#0d0f14] border border-white/[0.06] text-slate-400 hover:text-slate-200 transition-colors duration-150 cursor-pointer' onClick={()=>setMobileOpen(true)}>
+       <button className='lg:hidden fixed top-3.5 left-4 z-50 flex items-center justify-center w-8 h-8 rounded-lg bg-card border border-border text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer' onClick={()=>setMobileOpen(true)}>
             <Menu size={14}/>
          </button>
 
-         {mobileOpen && <div onClick={()=>setMobileOpen(false)} className='lg:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm'/>}
+         {mobileOpen && <div onClick={()=>setMobileOpen(false)} className='lg:hidden fixed inset-0 z-40 bg-[#1a1915]/40'/>}
   
 
 
         <div className={` fixed lg:static inset-y-0 left-0 z-50
         w-[270px] h-screen shrink-0
-        bg-[#0b0b14]/90 backdrop-blur-xl border-r border-white/[0.07] shadow-2xl shadow-black/50
+        bg-[#f5f3ec] border-r border-border
         transition-transform duration-250
         ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
 `}
@@ -116,30 +116,30 @@ function SideBar() {
             
 
             <div className='flex flex-col h-full'>
-                <div className='flex items-center gap-2.5 px-4 py-4 border-b border-white/[0.06]'>
-                    <div className='hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer'
+                <div className='flex items-center gap-2.5 px-4 py-4 border-b border-border'>
+                    <div className='hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer'
                         onClick={() => setCollapsed(true)}
                     >
                         <PanelLeftIcon />
                     </div>
 
                     <button  onClick={() => setMobileOpen(false)}
-          className="lg:hidden flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer"
+          className="lg:hidden flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer"
 >
                         <X/>
                     </button>
-                    <span className='text-[16px] font-bold text-slate-50 tracking-tight flex-1'>
+                    <span className='font-serif text-[19px] font-semibold text-foreground tracking-tight flex-1'>
                         CortexAI
                     </span>
-                    <span className='text-[10px] font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full tracking-wide'>{userData?.plan || "free"}</span>
-                    <button className='flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer'
+                    <span className='text-[10px] font-medium uppercase tracking-wide text-[#b85c3e] bg-accent/15 px-2 py-0.5 rounded-full'>{userData?.plan || "free"}</span>
+                    <button className='flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer'
                         onClick={()=>dispatch(setSelectedConversation(null))}>
                         <PenSquare size={14} />
                     </button>
                 </div>
 
                 <div className='px-4 pt-4 pb-1'>
-                    <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-white glow-btn rounded-xl py-[10px] border-none cursor-pointer hover:opacity-90 transition-opacity duration-150'
+                    <button className='w-full flex items-center justify-center gap-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/85 py-[10px] border-none cursor-pointer hover:opacity-90 transition-opacity duration-150'
                         onClick={()=>dispatch(setSelectedConversation(null))}
                     >
                         <Plus size={15} />
@@ -149,12 +149,12 @@ function SideBar() {
 
                 {conversations.length == 0
                     ?
-                    <div className='px-5 pt-4 pb-1.5 text-[10.5px] font-semibold uppercase tracking-widest text-slate-600'>
+                    <div className='px-5 pt-4 pb-1.5 text-[10.5px] font-semibold uppercase tracking-widest text-muted-foreground'>
                         No Recent Conversations
                     </div>
                     :
                     (
-                        <div className='px-5 pt-4 pb-1.5 text-[10.5px] font-semibold uppercase tracking-widest text-slate-600'>
+                        <div className='px-5 pt-4 pb-1.5 text-[10.5px] font-semibold uppercase tracking-widest text-muted-foreground'>
                             Recents
                         </div>
                     )}
@@ -166,14 +166,14 @@ function SideBar() {
                         return (
                             <div
                                 onClick={() => dispatch(setSelectedConversation(conv))}
-                                className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
-                ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
+                                className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-lg border transition-colors duration-150
+                ${isActive ? "bg-card border-border shadow-[0_1px_2px_rgba(26,25,21,0.06)]"
                                         : "bg-transparent border-transparent"}`}>
                                 <div className={`flex items-center justify-center shrink-0 w-[28px] h-[28px] rounded-lg transition-colors duration-150
-                ${isActive ? "bg-indigo-500/15 text-indigo-400" : "bg-white/[0.05] text-slate-500"}`}>
+                ${isActive ? "bg-accent/15 text-[#b85c3e]" : "bg-secondary text-muted-foreground"}`}>
                                     <MessageSquare size={13} />
                                 </div>
-                                <span className={`text-[13px] font-medium truncate ${isActive ? "text-slate-100" : "text-slate-300"}`}>
+                                <span className={`text-[13px] font-medium truncate ${isActive ? "text-foreground" : "text-foreground/80"}`}>
                                     {conv?.title || "New Chat"}
                                 </span>
 
@@ -183,38 +183,38 @@ function SideBar() {
 
                 </div>
 
-                <div className='mx-2.5 h-px bg-white/[0.06]' />
+                <div className='mx-2.5 h-px bg-secondary' />
                 <div className='px-3.5 py-3.5'>
                     {userData ? (
-                        <div className='flex items-center gap-2.5 cursor-pointer rounded-xl px-3 py-2.5 hover:bg-white/[0.05] transition-colors duration-150'>
+                        <div className='flex items-center gap-2.5 cursor-pointer rounded-lg px-3 py-2.5 hover:bg-secondary/70 transition-colors duration-150'>
                             <div className='"relative shrink-0'>
                                 {
                                     (userData?.avatar && !imageError)
                                         ?
                                         <img
-                                            className='w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25'
+                                            className='w-9 h-9 rounded-lg object-cover border-2 border-border'
                                             src={userData?.avatar}
                                             alt={"image"}
                                             onError={() => setImageError(true)} />
                                         :
-                                        <div className='w-9 h-9 rounded-[10px] bg-white/[0.06] flex items-center justify-center'>
-                                            <User size={15} className="text-slate-400" />
+                                        <div className='w-9 h-9 rounded-lg bg-secondary flex items-center justify-center'>
+                                            <User size={15} className="text-muted-foreground" />
                                         </div>
 
                                 }
 
                             </div>
                             <div className='flex-1 min-w-0'>
-                                <p className='text-[13.5px] font-semibold text-slate-100 truncate'>{userData?.name || "user"}</p>
-                                <p className='text-[11px] text-slate-600 mt-px'>{`${userData?.plan}` || "free plan"} </p>
+                                <p className='text-[13.5px] font-semibold text-foreground truncate'>{userData?.name || "user"}</p>
+                                <p className='text-[11px] text-muted-foreground mt-px'>{`${userData?.plan}` || "free plan"} </p>
                             </div>
                             <div className='flex gap-1'>
                                 <button 
                                 onClick={()=>setShowBilling(true)}
-                                className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-yellow-600 cursor-pointer hover:bg-white/[0.08] hover:text-slate-400 transition-all duration-150'>
+                                className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-muted-foreground cursor-pointer hover:bg-secondary hover:text-muted-foreground transition-all duration-150'>
                                     <Coins size={16} />
                                 </button>
-                                <button className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-slate-600 cursor-pointer hover:bg-white/[0.08] hover:text-slate-400 transition-all duration-150'
+                                <button className='flex items-center justify-center w-7 h-7 rounded-[7px] border-none bg-transparent text-muted-foreground cursor-pointer hover:bg-secondary hover:text-muted-foreground transition-all duration-150'
                                     onClick={() => {
                                         logOut();
                                         dispatch(setUserdata(null))
@@ -225,7 +225,7 @@ function SideBar() {
                             </div>
                         </div>)
                         :
-                        <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-slate-200 bg-white/[0.05] border border-white/[0.08] rounded-xl py-[11px] cursor-pointer hover:bg-white/[0.08] transition-colors duration-150'>
+                        <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-foreground bg-secondary border border-border rounded-xl py-[11px] cursor-pointer hover:bg-secondary transition-colors duration-150'>
                             Login
                         </button>}
                 </div>

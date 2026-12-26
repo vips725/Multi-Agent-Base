@@ -26,8 +26,8 @@ function MessageBubble({ role, content, images }) {
   break-words overflow-hidden
   leading-relaxed
         ${isUser
-          ? "bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white rounded-tr-sm shadow-lg shadow-violet-600/25"
-          : "glass text-slate-100 rounded-tl-sm"
+          ? "bg-secondary text-foreground rounded-tr-sm"
+          : "text-foreground rounded-tl-sm px-0"
         }`}>
 
 
@@ -40,7 +40,7 @@ function MessageBubble({ role, content, images }) {
                 onClick={() => setLightBox(img)}
                 loading="lazy"
                 onError={(e) => e.currentTarget.remove()}
-                className="w-40 h-28 rounded-xl object-cover border border-white/10 cursor-zoom-in hover:opacity-90 transition"
+                className="w-40 h-28 rounded-xl object-cover border border-border cursor-zoom-in hover:opacity-90 transition"
 
               />
             ))}
@@ -52,13 +52,13 @@ function MessageBubble({ role, content, images }) {
           remarkPlugins={[remarkGfm]}
           components={{
             h1: ({ children }) => (
-              <h1 className='text-2xl font-bold mt-5 mb-3'>{children}</h1>
+              <h1 className='font-serif text-2xl font-semibold mt-5 mb-3'>{children}</h1>
             ),
             h2: ({ children }) => (
-              <h2 className='text-xl font-semibold mt-4 mb-2'>{children}</h2>
+              <h2 className='font-serif text-xl font-semibold mt-4 mb-2'>{children}</h2>
             ),
             h3: ({ children }) => (
-              <h3 className='text-lg font-semibold mt-3 mb-2'>{children}</h3>
+              <h3 className='font-serif text-lg font-semibold mt-3 mb-2'>{children}</h3>
             ),
             p: ({ children }) => (
               <p className='mb-3 whitespace-pre-wrap break-words'>{children}</p>
@@ -71,21 +71,21 @@ function MessageBubble({ role, content, images }) {
             ),
             table: ({ children }) => (
               <div className='overflow-x-auto my-4'>
-                <table className='min-w-full border border-white/10'>
+                <table className='min-w-full border border-border text-sm'>
                   {children}
                 </table>
               </div>
             ),
             th: ({ children }) => (
 
-              <th className='border border-white/10 bg-white/5 px-3 py-2 text-left'>
+              <th className='border border-border bg-secondary/70 px-3 py-2 text-left font-medium'>
                 {children}
               </th>
 
             ),
             td: ({ children }) => (
 
-              <td className='border border-white/10 px-3 py-2'>
+              <td className='border border-border px-3 py-2'>
                 {children}
               </td>
 
@@ -96,7 +96,7 @@ function MessageBubble({ role, content, images }) {
               <a href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-indigo-400 underline inline-flex items-center gap-1"
+                className="text-[#b85c3e] underline underline-offset-2 inline-flex items-center gap-1"
               >
                 {children}
                 <ExternalLink size={14} />
@@ -109,7 +109,7 @@ function MessageBubble({ role, content, images }) {
 
               if (!className) {
                 return (
-                  <code className='px-1.5 py-0.5 rounded bg-white/10 text-indigo-200'>
+                  <code className='px-1.5 py-0.5 rounded bg-secondary font-mono text-[0.85em] text-[#9c4a2f]'>
                     {value}
                   </code>
                 )
@@ -119,12 +119,12 @@ function MessageBubble({ role, content, images }) {
               const language = className.replace("language-", "")
 
               return (
-                <div className='my-4 overflow-hidden rounded-xl border border-white/10 bg-[#111318]'>
-                  <div className='flex items-center justify-between bg-[#1b1d24] border-b border-white/10 px-4 py-2'>
-                    <span className='uppercase text-xs text-slate-400'>
+                <div className='my-4 overflow-hidden rounded-lg border border-[#2c2a24] bg-[#1f1e1b]'>
+                  <div className='flex items-center justify-between border-b border-white/[0.08] px-4 py-2'>
+                    <span className='font-mono text-[11px] uppercase tracking-wide text-[#a8a499]'>
                       {language}
                     </span>
-                    <button className='flex items-center gap-1 text-xs' 
+                    <button className='flex cursor-pointer items-center gap-1 font-mono text-[11px] text-[#a8a499] hover:text-white' 
                     onClick={() => copyCode(value)}>
                       {
                         copiedCode == value ?
@@ -146,7 +146,7 @@ function MessageBubble({ role, content, images }) {
                     customStyle={{
                       margin: 0,
                       padding: "16px",
-                      background: "#0d1117",
+                      background: "#1f1e1b",
                       fontSize: "13px",
                     }}
 
@@ -166,7 +166,7 @@ function MessageBubble({ role, content, images }) {
                 onClick={() => setLightBox(src)}
                 loading="lazy"
                 onError={(e) => e.currentTarget.remove()}
-                className="w-40 h-28 rounded-xl object-cover border border-white/10 cursor-zoom-in hover:opacity-90 transition"
+                className="w-40 h-28 rounded-xl object-cover border border-border cursor-zoom-in hover:opacity-90 transition"
               />
             )
           }
@@ -184,16 +184,16 @@ function MessageBubble({ role, content, images }) {
 
       </div>
       {lightBox &&
-        <div className='fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6'>
+        <div className='fixed inset-0 z-50 bg-[#1a1915]/80 flex items-center justify-center p-6'>
           <button
-            className='absolute top-5 right-5 text-white/80 hover:text-white bg-white/10 rounded-full p-2'
+            className='absolute top-5 right-5 cursor-pointer text-white/80 hover:text-white bg-white/10 rounded-full p-2'
             onClick={() => setLightBox(null)}
           >
             <X />
           </button>
           <img
             src={lightBox}
-            className="max-w-[90vw] max-h-[85vh] rounded-2xl border border-white/10 shadow-2xl object-contain"
+            className="max-w-[90vw] max-h-[85vh] rounded-xl shadow-2xl object-contain"
 
           />
 

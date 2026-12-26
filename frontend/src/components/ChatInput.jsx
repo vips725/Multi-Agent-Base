@@ -154,7 +154,7 @@ function ChatInput() {
 
   return (
     <div className='w-full overflow-hidden px-3 md:px-5 py-4 bg-transparent'>
-      <div className='glass mx-auto flex max-w-3xl flex-col gap-2 rounded-[1.4rem] px-4 pt-3.5 pb-3 focus-within:border-violet-400/50 transition-colors'>
+      <div className='mx-auto flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-card px-4 pt-3.5 pb-3 shadow-[0_2px_12px_rgba(26,25,21,0.05)] transition-colors focus-within:border-[#c9c4b2]'>
 
         <div className='flex w-[80%] gap-2 pr-2 flex-wrap'>
           {agents.map((agent) => {
@@ -178,16 +178,16 @@ function ChatInput() {
             transition-all
 
             ${isActive
-                    ? "bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white border-transparent shadow-[0_4px_16px_rgba(168,85,247,.45)]"
-                    : "bg-white/[0.03] text-slate-400 border-white/[0.06] hover:bg-white/[0.07]"
+                    ? "bg-primary text-primary-foreground border-transparent"
+                    : "bg-transparent text-muted-foreground border-border hover:bg-secondary"
                   }
           `}>
 
                 <Icon size={14}
                   className={
                     isActive
-                      ? "text-white"
-                      : "text-slate-500"
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground"
                   } />
 
                 {agent.label}
@@ -201,25 +201,25 @@ function ChatInput() {
         {
           selectedFile && <div className='my-3'>
 
-            <div className='inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2'>
+            <div className='inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/60 px-3 py-2'>
               {
                 selectedFile?.type === "application/pdf" ? <FileText size={16}
 
-                  className="text-red-400"
+                  className="text-accent"
                 /> : selectedFile.type.startsWith("image/") && <img src={URL.createObjectURL(selectedFile)} className="h-10 w-10 rounded-xl object-cover mt-3"
                 />
               }
 
               <div>
-                <p className='text-xs text-white'>
+                <p className='text-xs font-medium text-foreground'>
                   {selectedFile?.name}
                 </p>
-                <p className='text-[10px] text-slate-500'>
+                <p className='text-[10px] text-muted-foreground'>
                   {Math.ceil(selectedFile.size)}KB
                 </p>
 
               </div>
-              <button className='ml-2' onClick={() => { setSelectedFile(null); fileRef.current.value = "" }}><X size={14} className='text-slate-500 hover:text-white' /></button>
+              <button className='ml-2' onClick={() => { setSelectedFile(null); fileRef.current.value = "" }}><X size={14} className='text-muted-foreground hover:text-foreground' /></button>
             </div>
 
 
@@ -231,8 +231,9 @@ function ChatInput() {
           placeholder='Message CortexAI…'
           onChange={(e) => setValue(e.target.value)}
           value={value}
-          className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
+          className="w-full bg-transparent outline-none resize-none text-[15px] text-foreground placeholder:text-muted-foreground/70 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
           rows={3}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (value.trim()) handleSendMessage() } }}
         />
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-1'>
@@ -244,19 +245,19 @@ function ChatInput() {
               }
             }} />
 
-            <button className='flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-slate-400 hover:bg-white/[0.05] border border-transparent hover:border-white/[0.06] transition-all duration-150 bg-transparent cursor-pointer' onClick={() => fileRef.current.click()}>
+            <button className='flex items-center justify-center w-8 h-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent transition-all duration-150 bg-transparent cursor-pointer' onClick={() => fileRef.current.click()}>
               <Paperclip size={16} />
             </button>
             <button
               onClick={toggleMic}
-              className={`flex items-center justify-center w-8 h-8 rounded-lg  transition-all duration-150 cursor-pointer ${listening ?"bg-red-500 text-white":"text-slate-600 hover:bg-white/[0.05]" }`}>
+              className={`flex items-center justify-center w-8 h-8 rounded-lg  transition-all duration-150 cursor-pointer ${listening ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary" }`}>
              {listening?<Mic size={16} />:<MicOff size={16}/>} 
             </button>
           </div>
           <button
             disabled={!value && isLoading}
             onClick={handleSendMessage}
-            className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "glow-btn text-white" : "bg-white/[0.05] text-slate-600 cursor-not-allowed"}`}>
+            className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "bg-accent text-accent-foreground hover:bg-accent/90" : "bg-secondary text-muted-foreground/60 cursor-not-allowed"}`}>
           <Send size={15} />
         </button>
       </div>

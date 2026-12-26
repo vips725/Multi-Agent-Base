@@ -5,7 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setUserdata } from '../redux/userSlice';
 import SideBar from '../components/SideBar';
 import ChatArea from '../components/ChatArea';
-import Artifact from '../components/Artifact';
+import { lazy, Suspense } from 'react';
+const Artifact = lazy(() => import('../components/Artifact'));
 import Landing from '../components/Landing';
 
 function Home() {
@@ -30,10 +31,10 @@ function Home() {
     if (!userData) return <Landing onLogin={googleLogin} />
 
         return (
-        <div className='chat-app h-[100dvh] flex text-white overflow-hidden'>
+        <div className='flex h-[100dvh] overflow-hidden bg-background text-foreground'>
             <SideBar/>
             <ChatArea/>
-            <Artifact/>
+            <Suspense fallback={null}><Artifact/></Suspense>
         </div>
     )
 }

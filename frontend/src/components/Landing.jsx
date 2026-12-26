@@ -1,238 +1,382 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { FcGoogle } from "react-icons/fc"
 import { FaGithub } from "react-icons/fa"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, useInView } from "motion/react"
 import {
-    ArrowRight, ArrowUp, Bot, Code2, FileText, Globe,
-    ImageIcon, MessageSquare, Presentation, Sparkles, X, Zap,
+    ArrowRight, Code2, FileText, Globe, ImageIcon,
+    MessageSquare, Presentation, X,
 } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+    Accordion, AccordionContent, AccordionItem, AccordionTrigger,
+} from "@/components/ui/accordion"
 
 const agents = [
-    { name: "Chat", icon: MessageSquare, color: "from-violet-500 to-purple-600", glow: "shadow-violet-500/40",
-      desc: "Reasoning, explanations and everyday questions with context that sticks.",
-      demo: ["Explain microservices like I'm new", "Think of a restaurant: each cook handles one dish, and one waiter takes every order."] },
-    { name: "Coding", icon: Code2, color: "from-cyan-400 to-blue-600", glow: "shadow-cyan-500/40",
-      desc: "Debug, generate and refactor code with live artifacts you can run with.",
-      demo: ["Fix the crash in my login route", "cookie-parser is never loaded. I'll add it above your router."] },
-    { name: "PDF", icon: FileText, color: "from-rose-400 to-red-600", glow: "shadow-rose-500/40",
-      desc: "Upload documents and ask questions answered from inside the file (RAG).",
-      demo: ["What does my report conclude?", "Upload the PDF and I'll answer from what is inside it."] },
-    { name: "PPT", icon: Presentation, color: "from-amber-400 to-orange-600", glow: "shadow-amber-500/40",
-      desc: "Turn a topic into a structured slide deck in seconds.",
-      demo: ["Make slides about solar energy", "Building a title slide and six content slides for you."] },
-    { name: "Vision", icon: ImageIcon, color: "from-fuchsia-400 to-pink-600", glow: "shadow-fuchsia-500/40",
-      desc: "Describe it, see it — image generation and visual understanding.",
-      demo: ["A purple city at sunrise", "Turning that into a detailed image prompt, then drawing it."] },
-    { name: "Search", icon: Globe, color: "from-emerald-400 to-teal-600", glow: "shadow-emerald-500/40",
-      desc: "Live web search, summarised into answers you can trust.",
-      demo: ["What happened in tech this week?", "Searching the web and summarising what I find."] },
+    {
+        id: "chat", name: "Chat", icon: MessageSquare,
+        title: "Think things through",
+        desc: "Explanations, planning and everyday questions, with the context of your conversation kept intact. When a request belongs to a specialist, the router hands it over automatically.",
+        prompt: "Explain microservices like I'm new to backend",
+        reply: "Think of a restaurant: each cook handles one dish, and one waiter takes every order. Services work the same way — small, independent, and easy to replace.",
+    },
+    {
+        id: "coding", name: "Coding", icon: Code2,
+        title: "Write and fix code",
+        desc: "Debug a crash, generate a component, or refactor a route. Code comes back as a live artifact you can read, copy and preview next to the chat.",
+        prompt: "Fix the crash in my login route",
+        reply: "cookie-parser is never loaded, so req.cookies is undefined. Add it above your router and the crash goes away.",
+    },
+    {
+        id: "pdf", name: "PDF", icon: FileText,
+        title: "Ask your documents",
+        desc: "Upload a PDF and ask questions answered from inside the file — retrieval-augmented generation over your own documents, not the open internet.",
+        prompt: "What does the conclusion of this report say?",
+        reply: "It recommends migrating in two phases, starting with the read-heavy services. The reasoning is on page 14.",
+    },
+    {
+        id: "ppt", name: "PPT", icon: Presentation,
+        title: "Draft a deck",
+        desc: "Give it a topic and get a structured presentation back — title slide, section flow and speaker-ready content in seconds.",
+        prompt: "Make slides about solar energy for a class talk",
+        reply: "Building a title slide and six content slides: how panels work, costs, storage, and where the field is heading.",
+    },
+    {
+        id: "vision", name: "Vision", icon: ImageIcon,
+        title: "Describe it, see it",
+        desc: "Image generation from a sentence, plus visual understanding of images you upload. Useful for mockups, diagrams and quick illustrations.",
+        prompt: "A quiet reading room, late afternoon light",
+        reply: "Turning that into a detailed prompt and drawing it now.",
+    },
+    {
+        id: "search", name: "Search", icon: Globe,
+        title: "Answers from the live web",
+        desc: "When a question needs today's information, the search agent reads the web and summarises what it finds instead of guessing.",
+        prompt: "What changed in the latest React release?",
+        reply: "Searching the web and summarising the release notes for you.",
+    },
 ]
 
-const words = ["code", "documents", "slides", "images", "the live web", "anything"]
+const transcript = [
+    { kind: "cmd", text: "cortex" },
+    { kind: "dim", text: "CortexAI — six agents, one message box. Type a request." },
+    { kind: "user", text: "my login route crashes when I read req.cookies" },
+    { kind: "agent", label: "coding", text: "cookie-parser is never loaded. Adding it above your router:" },
+    { kind: "code", text: "app.use(cookieParser())" },
+    { kind: "user", text: "now summarise the PDF I uploaded yesterday" },
+    { kind: "agent", label: "pdf", text: "Routing to the document agent. The report concludes with a two-phase migration plan…" },
+    { kind: "user", text: "turn that into slides for tomorrow" },
+    { kind: "agent", label: "ppt", text: "Drafting a title slide and six content slides from the summary." },
+]
 
-function useTypewriter(list) {
-    const [text, setText] = useState("")
+function Terminal() {
+    const ref = useRef(null)
+    const inView = useInView(ref, { once: true, margin: "-60px" })
+    const [shown, setShown] = useState(0)
+
     useEffect(() => {
-        let word = 0, char = 0, deleting = false, timer
-        const tick = () => {
-            const current = list[word]
-            char += deleting ? -1 : 1
-            setText(current.slice(0, char))
-            let delay = deleting ? 38 : 78
-            if (!deleting && char === current.length) { delay = 1500; deleting = true }
-            else if (deleting && char === 0) { deleting = false; word = (word + 1) % list.length; delay = 320 }
-            timer = setTimeout(tick, delay)
-        }
-        timer = setTimeout(tick, 400)
-        return () => clearTimeout(timer)
-    }, [])
-    return text
+        if (!inView) return
+        if (shown >= transcript.length) return
+        const t = setTimeout(() => setShown(s => s + 1), shown === 0 ? 350 : 780)
+        return () => clearTimeout(t)
+    }, [inView, shown])
+
+    return (
+        <div ref={ref} className="overflow-hidden rounded-xl border border-[#2c2a24] bg-[#1f1e1b] shadow-[0_24px_60px_-24px_rgba(26,25,21,0.45)]">
+            <div className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3">
+                <span className="h-3 w-3 rounded-full bg-[#e0655a]" />
+                <span className="h-3 w-3 rounded-full bg-[#e0b45a]" />
+                <span className="h-3 w-3 rounded-full bg-[#7fb069]" />
+                <span className="ml-3 font-mono text-xs text-[#a8a499]">cortex — session</span>
+            </div>
+            <div className="min-h-[340px] px-5 py-5 font-mono text-[13px] leading-[1.9] sm:text-[13.5px]">
+                {transcript.slice(0, shown).map((line, i) => (
+                    <motion.p key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}
+                        className={
+                            line.kind === "cmd" ? "text-[#faf9f5]"
+                            : line.kind === "dim" ? "text-[#8a877c]"
+                            : line.kind === "user" ? "mt-3 text-[#faf9f5]"
+                            : line.kind === "code" ? "ml-4 text-[#a9c6a4]"
+                            : "text-[#cfccc0]"
+                        }>
+                        {line.kind === "cmd" && <span className="mr-2 text-[#d97757]">$</span>}
+                        {line.kind === "user" && <span className="mr-2 text-[#d97757]">&gt;</span>}
+                        {line.kind === "agent" && (
+                            <span className="mr-2 rounded border border-white/15 px-1.5 py-px text-[11px] uppercase tracking-wide text-[#e8a184]">
+                                {line.label}
+                            </span>
+                        )}
+                        {line.text}
+                    </motion.p>
+                ))}
+                <p className="mt-3 text-[#faf9f5]">
+                    <span className="mr-2 text-[#d97757]">&gt;</span>
+                    <span className="term-caret" />
+                </p>
+            </div>
+        </div>
+    )
 }
 
 const fadeUp = {
-    hidden: { opacity: 0, y: 28 },
-    show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.09, duration: 0.65, ease: [0.22, 1, 0.36, 1] } }),
+    hidden: { opacity: 0, y: 18 },
+    show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] } }),
 }
+
+const faqs = [
+    {
+        q: "How does the routing work?",
+        a: "Every message goes through a LangGraph router that reads your request and sends it to the agent best suited for it — coding, documents, slides, images, search or plain chat. You can also pick an agent yourself from the composer if you already know what you need.",
+    },
+    {
+        q: "What can I upload?",
+        a: "PDFs and images. PDFs are indexed for retrieval so the document agent can answer from inside the file. Images can be discussed with the vision agent.",
+    },
+    {
+        q: "What are artifacts?",
+        a: "When the coding agent writes a small web page, it opens beside the chat as an artifact — code on one side, a live preview on the other — so you can see the result without leaving the conversation.",
+    },
+    {
+        q: "Who built CortexAI?",
+        a: "Vipul Raj Shah, a full-stack and AI engineer based in Chennai, India. The platform is open source on GitHub.",
+    },
+]
 
 export default function Landing({ onLogin }) {
     const [open, setOpen] = useState(false)
-    const [tab, setTab] = useState("Chat")
-    const typed = useTypewriter(words)
     const show = () => setOpen(true)
-    const active = agents.find(a => a.name === tab)
-
-    useEffect(() => {
-        const id = setInterval(() => {
-            setTab(prev => agents[(agents.findIndex(a => a.name === prev) + 1) % agents.length].name)
-        }, 4200)
-        return () => clearInterval(id)
-    }, [])
 
     return (
-        <div className="aurora relative h-screen overflow-y-auto bg-[#07070d] text-neutral-100">
-            <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[720px]" />
-
-            <motion.nav initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-                className="sticky top-0 z-40 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-6">
-                <b className="flex items-center gap-2.5 text-[17px] tracking-tight">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-600/40">
-                        <Bot size={19} className="text-white" />
-                    </span>
-                    Cortex<span className="gradient-text">AI</span>
-                </b>
-                <div className="flex items-center gap-2">
-                    <a href="https://github.com/vips725/Multi-Agent-Base" target="_blank" rel="noreferrer"
-                        className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:flex">
-                        <FaGithub size={16} /> GitHub
+        <div className="h-screen overflow-y-auto bg-background text-foreground">
+            {/* Nav */}
+            <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
+                <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+                    <a href="#" className="flex items-baseline gap-2">
+                        <span className="font-serif text-[22px] font-semibold tracking-tight">CortexAI</span>
+                        <span className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:inline">
+                            multi-agent
+                        </span>
                     </a>
-                    <button onClick={show} className="glow-btn cursor-pointer rounded-full px-5 py-2 text-sm font-semibold text-white">Log in</button>
+                    <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+                        <a href="#agents" className="transition-colors hover:text-foreground">Agents</a>
+                        <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
+                        <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
+                    </nav>
+                    <div className="flex items-center gap-2">
+                        <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
+                            <a href="https://github.com/vips725/Multi-Agent-Base" target="_blank" rel="noreferrer">
+                                <FaGithub /> GitHub
+                            </a>
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={show}>Sign in</Button>
+                        <Button size="sm" onClick={show}>Get started</Button>
+                    </div>
                 </div>
-            </motion.nav>
+            </header>
 
-            <main className="relative mx-auto w-full max-w-6xl px-5 sm:px-6">
-                <section className="grid items-center gap-14 pb-16 pt-10 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
-                    <div>
-                        <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0}
-                            className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1.5 text-xs font-medium text-violet-200">
-                            <Sparkles size={13} /> Multi-agent platform · LangGraph routing
-                        </motion.p>
+            <main>
+                {/* Hero */}
+                <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24">
+                    <div className="max-w-3xl">
+                        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
+                            <Badge variant="accent">LangGraph routing · six specialist agents</Badge>
+                        </motion.div>
                         <motion.h1 variants={fadeUp} initial="hidden" animate="show" custom={1}
-                            className="mt-6 text-[44px] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
-                            Six agents.<br />
-                            <span className="gradient-text">One message box.</span>
+                            className="mt-7 font-serif text-[44px] font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-[72px]">
+                            One message box.
+                            <br />
+                            <span className="italic text-accent">Six agents</span> behind it.
                         </motion.h1>
                         <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2}
-                            className="mt-6 max-w-lg text-lg leading-relaxed text-neutral-400">
-                            Ask about <span className="caret font-semibold text-neutral-100">{typed}</span>
-                            <br className="hidden sm:block" />
-                            CortexAI routes every message to the right specialist — no switching tools.
+                            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                            CortexAI reads each request and routes it to the right specialist —
+                            coding, your documents, slides, images, the live web, or a plain
+                            conversation. No switching tools, no choosing models.
                         </motion.p>
-                        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="mt-9 flex flex-wrap items-center gap-3">
-                            <button onClick={show} className="glow-btn flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white">
-                                Start chatting <ArrowRight size={17} />
-                            </button>
-                            <a href="#agents" className="rounded-full border border-white/12 bg-white/[0.04] px-6 py-3.5 font-medium text-neutral-200 transition hover:bg-white/10">
-                                Meet the agents
-                            </a>
-                        </motion.div>
-                        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4}
-                            className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-neutral-500">
-                            <span><b className="text-neutral-100">6</b> specialist agents</span>
-                            <span><b className="text-neutral-100">RAG</b> document Q&amp;A</span>
-                            <span><b className="text-neutral-100">Live</b> web search</span>
+                        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}
+                            className="mt-9 flex flex-wrap items-center gap-3">
+                            <Button size="lg" variant="accent" onClick={show}>
+                                Start chatting <ArrowRight />
+                            </Button>
+                            <Button size="lg" variant="outline" asChild>
+                                <a href="#agents">Meet the agents</a>
+                            </Button>
                         </motion.div>
                     </div>
 
-                    <motion.div initial={{ opacity: 0, y: 40, rotate: 1.5 }} animate={{ opacity: 1, y: 0, rotate: 0 }}
-                        transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }} className="float-slow">
-                        <div className="glass flex min-h-[400px] flex-col rounded-3xl p-5 sm:p-6">
-                            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                                <span className={`grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br ${active.color} shadow-lg ${active.glow}`}>
-                                    <active.icon size={17} className="text-white" />
-                                </span>
-                                <div>
-                                    <p className="text-sm font-semibold">{tab} agent</p>
-                                    <p className="flex items-center gap-1.5 text-xs text-emerald-300">
-                                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> online
-                                    </p>
-                                </div>
-                                <Zap size={15} className="ml-auto text-violet-300" />
-                            </div>
-
-                            <AnimatePresence mode="wait">
-                                <motion.div key={tab} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="flex flex-1 flex-col">
-                                    <p className="ml-auto mt-6 max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-violet-500 to-fuchsia-600 px-4 py-2.5 text-[15px] shadow-lg shadow-violet-600/30">
-                                        {active.demo[0]}
-                                    </p>
-                                    <div className="mt-5 flex max-w-[88%] gap-2.5">
-                                        <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/8 border border-white/10">
-                                            <Bot size={14} className="text-violet-300" />
-                                        </span>
-                                        <p className="rounded-2xl rounded-tl-sm border border-white/8 bg-white/[0.04] px-4 py-2.5 text-[15px] leading-relaxed text-neutral-200">
-                                            {active.demo[1]}
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            </AnimatePresence>
-
-                            <button onClick={show}
-                                className="mt-6 flex cursor-pointer items-center justify-between rounded-2xl border border-white/10 bg-black/25 p-3 pl-4 text-neutral-500 transition hover:border-violet-400/60 hover:text-neutral-300">
-                                Message CortexAI
-                                <span className="glow-btn rounded-full p-2 text-white"><ArrowUp size={15} /></span>
-                            </button>
-                        </div>
-                        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
-                            {agents.map(a => (
-                                <button key={a.name} aria-pressed={tab === a.name} onClick={() => setTab(a.name)}
-                                    className={`cursor-pointer rounded-full px-4 py-1.5 text-sm transition ${tab === a.name
-                                        ? "bg-white text-black font-medium shadow-lg"
-                                        : "text-neutral-500 hover:bg-white/[0.06] hover:text-neutral-100"}`}>
-                                    {a.name}
-                                </button>
-                            ))}
-                        </div>
+                    <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="mt-16">
+                        <Terminal />
+                        <p className="mt-4 text-center font-mono text-xs text-muted-foreground">
+                            A single session, routed across three agents.
+                        </p>
                     </motion.div>
                 </section>
 
-                <section id="agents" className="scroll-mt-24 pb-20">
-                    <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} className="text-center">
-                        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">A specialist for <span className="gradient-text">every task</span></h2>
-                        <p className="mx-auto mt-3 max-w-xl text-neutral-400">One inbox, six brains. The router picks the right agent for each message automatically — or choose one yourself.</p>
+                <Separator className="mx-auto max-w-6xl" />
+
+                {/* Agents */}
+                <section id="agents" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+                    <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}
+                        className="max-w-2xl">
+                        <p className="font-mono text-xs uppercase tracking-widest text-accent">The agents</p>
+                        <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+                            A specialist for each kind of work
+                        </h2>
+                        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                            Pick one yourself, or leave it on Auto and let the router decide
+                            message by message.
+                        </p>
                     </motion.div>
-                    <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {agents.map((a, i) => (
-                            <motion.button key={a.name} variants={fadeUp} initial="hidden" whileInView="show" custom={i}
-                                viewport={{ once: true, margin: "-40px" }} onClick={() => { setTab(a.name); show() }}
-                                className="agent-card glass group cursor-pointer rounded-3xl p-6 text-left">
-                                <span className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${a.color} shadow-lg ${a.glow} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}>
-                                    <a.icon size={21} className="text-white" />
-                                </span>
-                                <h3 className="mt-4 text-lg font-semibold">{a.name} agent</h3>
-                                <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">{a.desc}</p>
-                                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 opacity-0 transition group-hover:opacity-100">
-                                    Try it <ArrowRight size={14} />
-                                </span>
-                            </motion.button>
+
+                    <Tabs defaultValue="chat" className="mt-12">
+                        <TabsList className="flex h-auto flex-wrap justify-start">
+                            {agents.map(a => (
+                                <TabsTrigger key={a.id} value={a.id}>
+                                    <a.icon className="h-4 w-4" /> {a.name}
+                                </TabsTrigger>
+                            ))}
+                        </TabsList>
+                        {agents.map(a => (
+                            <TabsContent key={a.id} value={a.id}>
+                                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.35, ease: "easeOut" }}
+                                    className="grid gap-10 pt-10 md:grid-cols-2 md:gap-16">
+                                    <div>
+                                        <h3 className="font-serif text-3xl font-medium tracking-tight">{a.title}</h3>
+                                        <p className="mt-4 leading-relaxed text-muted-foreground">{a.desc}</p>
+                                        <Button variant="link" className="mt-5 h-auto p-0 text-accent" onClick={show}>
+                                            Try the {a.name.toLowerCase()} agent <ArrowRight />
+                                        </Button>
+                                    </div>
+                                    <div className="rounded-xl border border-border bg-card p-6">
+                                        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">You</p>
+                                        <p className="mt-2 font-medium">{a.prompt}</p>
+                                        <Separator className="my-5" />
+                                        <p className="font-mono text-xs uppercase tracking-widest text-accent">{a.name} agent</p>
+                                        <p className="mt-2 leading-relaxed text-muted-foreground">{a.reply}</p>
+                                    </div>
+                                </motion.div>
+                            </TabsContent>
+                        ))}
+                    </Tabs>
+                </section>
+
+                <Separator className="mx-auto max-w-6xl" />
+
+                {/* How it works */}
+                <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+                    <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
+                        <p className="font-mono text-xs uppercase tracking-widest text-accent">How it works</p>
+                        <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+                            Ask once. The right agent answers.
+                        </h2>
+                    </motion.div>
+                    <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+                        {[
+                            ["01", "You write one message", "A bug, a document question, a deck outline — whatever the task is, it starts in the same composer."],
+                            ["02", "The router decides", "A LangGraph routing step classifies the request and hands it to the specialist built for it, with your conversation context attached."],
+                            ["03", "Work comes back in place", "Answers, code artifacts with live preview, generated images and decks all land in the same thread."],
+                        ].map(([n, title, body], i) => (
+                            <motion.div key={n} variants={fadeUp} initial="hidden" whileInView="show" custom={i}
+                                viewport={{ once: true, margin: "-60px" }}>
+                                <p className="font-mono text-sm text-accent">{n}</p>
+                                <h3 className="mt-3 font-serif text-2xl font-medium tracking-tight">{title}</h3>
+                                <p className="mt-3 leading-relaxed text-muted-foreground">{body}</p>
+                            </motion.div>
                         ))}
                     </div>
                 </section>
 
-                <motion.section variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
-                    className="glass relative mb-16 overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-12">
-                    <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[520px] -translate-x-1/2 rounded-full bg-violet-600/30 blur-3xl" />
-                    <h2 className="relative text-3xl font-bold tracking-tight sm:text-4xl">Your whole AI team, <span className="gradient-text">one login away</span></h2>
-                    <p className="relative mx-auto mt-3 max-w-md text-neutral-400">Sign in with Google and start delegating to six agents in under a minute.</p>
-                    <button onClick={show} className="glow-btn relative mt-7 cursor-pointer rounded-full px-8 py-3.5 font-semibold text-white">Get started free</button>
-                </motion.section>
+                <Separator className="mx-auto max-w-6xl" />
+
+                {/* FAQ */}
+                <section id="faq" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+                    <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
+                        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
+                            <p className="font-mono text-xs uppercase tracking-widest text-accent">FAQ</p>
+                            <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight">
+                                Questions, answered plainly
+                            </h2>
+                        </motion.div>
+                        <Accordion type="single" collapsible>
+                            {faqs.map((f, i) => (
+                                <AccordionItem key={f.q} value={`item-${i}`}>
+                                    <AccordionTrigger>{f.q}</AccordionTrigger>
+                                    <AccordionContent>{f.a}</AccordionContent>
+                                </AccordionItem>
+                            ))}
+                        </Accordion>
+                    </div>
+                </section>
+
+                {/* CTA */}
+                <section className="border-t border-border bg-secondary/60">
+                    <div className="mx-auto w-full max-w-6xl px-5 py-20 text-center sm:px-8">
+                        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+                            <h2 className="mx-auto max-w-2xl font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+                                Your whole AI team, <span className="italic text-accent">one login away</span>
+                            </h2>
+                            <p className="mx-auto mt-4 max-w-md text-muted-foreground">
+                                Sign in with Google and start delegating to six agents in under a minute.
+                            </p>
+                            <Button size="lg" variant="accent" className="mt-8" onClick={show}>
+                                Get started <ArrowRight />
+                            </Button>
+                        </motion.div>
+                    </div>
+                </section>
             </main>
 
-            <footer className="relative border-t border-white/[0.06] py-8">
-                <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 text-sm text-neutral-500 sm:px-6">
-                    <span className="flex items-center gap-2"><Bot size={15} className="text-violet-400" /> CortexAI — Multi-Agent Platform</span>
-                    <span>Built by <a className="font-medium text-neutral-300 hover:text-white" href="https://github.com/vips725" target="_blank" rel="noreferrer">Vipul Raj Shah</a></span>
+            <footer className="border-t border-border">
+                <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted-foreground sm:px-8">
+                    <span className="font-serif text-base font-semibold text-foreground">CortexAI</span>
+                    <span>
+                        Built by{" "}
+                        <a className="font-medium text-foreground underline-offset-4 hover:underline"
+                            href="https://github.com/vips725" target="_blank" rel="noreferrer">
+                            Vipul Raj Shah
+                        </a>
+                        {" "}· Chennai, India
+                    </span>
+                    <a className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-foreground hover:underline"
+                        href="https://github.com/vips725/Multi-Agent-Base" target="_blank" rel="noreferrer">
+                        <FaGithub /> Source on GitHub
+                    </a>
                 </div>
             </footer>
 
+            {/* Sign-in dialog */}
             <AnimatePresence>
                 {open && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-5 backdrop-blur-sm" onClick={() => setOpen(false)}>
-                        <motion.div role="dialog" aria-modal="true" aria-label="Log in" onClick={e => e.stopPropagation()}
-                            initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }}
-                            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            className="glass relative w-full max-w-sm rounded-3xl bg-[#12101c]/90 p-8">
+                        className="fixed inset-0 z-50 grid place-items-center bg-[#1a1915]/45 p-5"
+                        onClick={() => setOpen(false)}>
+                        <motion.div role="dialog" aria-modal="true" aria-label="Sign in"
+                            onClick={e => e.stopPropagation()}
+                            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
+                            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                            className="relative w-full max-w-sm rounded-xl border border-border bg-card p-8 shadow-[0_24px_60px_-20px_rgba(26,25,21,0.4)]">
                             <button aria-label="Close" onClick={() => setOpen(false)}
-                                className="absolute right-4 top-4 cursor-pointer text-neutral-500 transition hover:text-white"><X size={18} /></button>
-                            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-lg shadow-violet-600/40">
-                                <Bot size={22} className="text-white" />
-                            </span>
-                            <h2 className="mt-5 text-2xl font-bold tracking-tight">Welcome to CortexAI</h2>
-                            <p className="mt-2 text-sm leading-relaxed text-neutral-400">Six agents are waiting. Use your Google account to continue.</p>
-                            <button onClick={onLogin}
-                                className="mt-6 flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-white py-3 font-medium text-black transition hover:bg-neutral-200 active:scale-[0.98]">
-                                <FcGoogle size={18} /> Continue with Google
+                                className="absolute right-4 top-4 cursor-pointer text-muted-foreground transition-colors hover:text-foreground">
+                                <X size={18} />
                             </button>
+                            <p className="font-serif text-2xl font-semibold tracking-tight">CortexAI</p>
+                            <h2 className="mt-5 font-serif text-[28px] font-medium leading-tight tracking-tight">
+                                Welcome back
+                            </h2>
+                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                Six agents are waiting. Continue with your Google account.
+                            </p>
+                            <Button variant="outline" className="mt-6 h-11 w-full" onClick={onLogin}>
+                                <FcGoogle size={18} /> Continue with Google
+                            </Button>
+                            <p className="mt-4 text-center text-xs text-muted-foreground">
+                                Free to start. No card required.
+                            </p>
                         </motion.div>
                     </motion.div>
                 )}
