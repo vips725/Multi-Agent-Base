@@ -89,9 +89,9 @@ function Terminal() {
                 <span className="h-3 w-3 rounded-full bg-[#e0655a]" />
                 <span className="h-3 w-3 rounded-full bg-[#e0b45a]" />
                 <span className="h-3 w-3 rounded-full bg-[#7fb069]" />
-                <span className="ml-3 font-mono text-xs text-[#a8a499]">cortex — session</span>
+                <span className="ml-2 truncate font-mono text-xs text-[#a8a499] sm:ml-3">cortex — session</span>
             </div>
-            <div className="min-h-[340px] px-5 py-5 font-mono text-[13px] leading-[1.9] sm:text-[13.5px]">
+            <div className="min-h-[300px] break-words px-4 py-4 font-mono text-[12.5px] leading-[1.85] sm:min-h-[340px] sm:px-5 sm:py-5 sm:text-[13.5px] sm:leading-[1.9]">
                 {transcript.slice(0, shown).map((line, i) => (
                     <motion.p key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}
                         className={
@@ -149,12 +149,12 @@ export default function Landing({ onLogin }) {
     const show = () => setOpen(true)
 
     return (
-        <div className="h-screen overflow-y-auto bg-background text-foreground">
+        <div className="h-[100dvh] overflow-x-hidden overflow-y-auto bg-background text-foreground">
             {/* Nav */}
             <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
-                <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+                <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
                     <a href="#" className="flex items-baseline gap-2">
-                        <span className="font-serif text-[22px] font-semibold tracking-tight">CortexAI</span>
+                        <span className="font-serif text-xl font-semibold tracking-tight sm:text-[22px]">CortexAI</span>
                         <span className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground sm:inline">
                             multi-agent
                         </span>
@@ -170,37 +170,37 @@ export default function Landing({ onLogin }) {
                                 <FaGithub /> GitHub
                             </a>
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={show}>Sign in</Button>
-                        <Button size="sm" onClick={show}>Get started</Button>
+                        <Button variant="ghost" size="sm" className="px-2.5 sm:px-4" onClick={show}>Sign in</Button>
+                        <Button size="sm" className="px-3 sm:px-4" onClick={show}>Get started</Button>
                     </div>
                 </div>
             </header>
 
             <main>
                 {/* Hero */}
-                <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24">
+                <section className="mx-auto w-full max-w-6xl px-4 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-24">
                     <div className="max-w-3xl">
                         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
                             <Badge variant="accent">LangGraph routing · six specialist agents</Badge>
                         </motion.div>
                         <motion.h1 variants={fadeUp} initial="hidden" animate="show" custom={1}
-                            className="mt-7 font-serif text-[44px] font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-[72px]">
+                            className="mt-6 font-serif text-[38px] font-medium leading-[1.1] tracking-tight min-[400px]:text-[44px] sm:mt-7 sm:text-6xl lg:text-[72px]">
                             One message box.
                             <br />
                             <span className="italic text-accent">Six agents</span> behind it.
                         </motion.h1>
                         <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2}
-                            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                            className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
                             CortexAI reads each request and routes it to the right specialist —
                             coding, your documents, slides, images, the live web, or a plain
                             conversation. No switching tools, no choosing models.
                         </motion.p>
                         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}
-                            className="mt-9 flex flex-wrap items-center gap-3">
-                            <Button size="lg" variant="accent" onClick={show}>
+                            className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
+                            <Button size="lg" variant="accent" className="w-full sm:w-auto" onClick={show}>
                                 Start chatting <ArrowRight />
                             </Button>
-                            <Button size="lg" variant="outline" asChild>
+                            <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                                 <a href="#agents">Meet the agents</a>
                             </Button>
                         </motion.div>
@@ -208,7 +208,7 @@ export default function Landing({ onLogin }) {
 
                     <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="mt-16">
+                        className="mt-12 sm:mt-16">
                         <Terminal />
                         <p className="mt-4 text-center font-mono text-xs text-muted-foreground">
                             A single session, routed across three agents.
@@ -219,21 +219,21 @@ export default function Landing({ onLogin }) {
                 <Separator className="mx-auto max-w-6xl" />
 
                 {/* Agents */}
-                <section id="agents" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+                <section id="agents" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-14 sm:px-8 sm:py-20">
                     <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}
                         className="max-w-2xl">
                         <p className="font-mono text-xs uppercase tracking-widest text-accent">The agents</p>
-                        <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+                        <h2 className="mt-4 font-serif text-[32px] font-medium leading-tight tracking-tight sm:text-5xl">
                             A specialist for each kind of work
                         </h2>
-                        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
                             Pick one yourself, or leave it on Auto and let the router decide
                             message by message.
                         </p>
                     </motion.div>
 
                     <Tabs defaultValue="chat" className="mt-12">
-                        <TabsList className="flex h-auto flex-wrap justify-start">
+                        <TabsList className="grid h-auto w-full grid-cols-3 sm:inline-flex sm:w-auto sm:flex-wrap sm:justify-start">
                             {agents.map(a => (
                                 <TabsTrigger key={a.id} value={a.id}>
                                     <a.icon className="h-4 w-4" /> {a.name}
@@ -244,15 +244,15 @@ export default function Landing({ onLogin }) {
                             <TabsContent key={a.id} value={a.id}>
                                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.35, ease: "easeOut" }}
-                                    className="grid gap-10 pt-10 md:grid-cols-2 md:gap-16">
+                                    className="grid gap-8 pt-8 sm:pt-10 md:grid-cols-2 md:gap-16">
                                     <div>
-                                        <h3 className="font-serif text-3xl font-medium tracking-tight">{a.title}</h3>
+                                        <h3 className="font-serif text-[26px] font-medium tracking-tight sm:text-3xl">{a.title}</h3>
                                         <p className="mt-4 leading-relaxed text-muted-foreground">{a.desc}</p>
                                         <Button variant="link" className="mt-5 h-auto p-0 text-accent" onClick={show}>
                                             Try the {a.name.toLowerCase()} agent <ArrowRight />
                                         </Button>
                                     </div>
-                                    <div className="rounded-xl border border-border bg-card p-6">
+                                    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
                                         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">You</p>
                                         <p className="mt-2 font-medium">{a.prompt}</p>
                                         <Separator className="my-5" />
@@ -268,14 +268,14 @@ export default function Landing({ onLogin }) {
                 <Separator className="mx-auto max-w-6xl" />
 
                 {/* How it works */}
-                <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+                <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-14 sm:px-8 sm:py-20">
                     <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
                         <p className="font-mono text-xs uppercase tracking-widest text-accent">How it works</p>
                         <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium tracking-tight sm:text-5xl">
                             Ask once. The right agent answers.
                         </h2>
                     </motion.div>
-                    <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+                    <div className="mt-10 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-10">
                         {[
                             ["01", "You write one message", "A bug, a document question, a deck outline — whatever the task is, it starts in the same composer."],
                             ["02", "The router decides", "A LangGraph routing step classifies the request and hands it to the specialist built for it, with your conversation context attached."],
@@ -294,8 +294,8 @@ export default function Landing({ onLogin }) {
                 <Separator className="mx-auto max-w-6xl" />
 
                 {/* FAQ */}
-                <section id="faq" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
-                    <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
+                <section id="faq" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-14 sm:px-8 sm:py-20">
+                    <div className="grid gap-8 md:grid-cols-[1fr_1.6fr] md:gap-16">
                         <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
                             <p className="font-mono text-xs uppercase tracking-widest text-accent">FAQ</p>
                             <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight">
@@ -315,15 +315,15 @@ export default function Landing({ onLogin }) {
 
                 {/* CTA */}
                 <section className="border-t border-border bg-secondary/60">
-                    <div className="mx-auto w-full max-w-6xl px-5 py-20 text-center sm:px-8">
+                    <div className="mx-auto w-full max-w-6xl px-4 py-14 text-center sm:px-8 sm:py-20">
                         <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
-                            <h2 className="mx-auto max-w-2xl font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+                            <h2 className="mx-auto max-w-2xl font-serif text-[32px] font-medium leading-tight tracking-tight sm:text-5xl">
                                 Your whole AI team, <span className="italic text-accent">one login away</span>
                             </h2>
                             <p className="mx-auto mt-4 max-w-md text-muted-foreground">
                                 Sign in with Google and start delegating to six agents in under a minute.
                             </p>
-                            <Button size="lg" variant="accent" className="mt-8" onClick={show}>
+                            <Button size="lg" variant="accent" className="mt-8 w-full sm:w-auto" onClick={show}>
                                 Get started <ArrowRight />
                             </Button>
                         </motion.div>
@@ -332,7 +332,7 @@ export default function Landing({ onLogin }) {
             </main>
 
             <footer className="border-t border-border">
-                <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted-foreground sm:px-8">
+                <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-center text-sm text-muted-foreground sm:flex-row sm:px-8 sm:text-left">
                     <span className="font-serif text-base font-semibold text-foreground">CortexAI</span>
                     <span>
                         Built by{" "}
@@ -353,15 +353,15 @@ export default function Landing({ onLogin }) {
             <AnimatePresence>
                 {open && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 grid place-items-center bg-[#1a1915]/45 p-5"
+                        className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#1a1915]/45 p-4"
                         onClick={() => setOpen(false)}>
                         <motion.div role="dialog" aria-modal="true" aria-label="Sign in"
                             onClick={e => e.stopPropagation()}
                             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
                             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                            className="relative w-full max-w-sm rounded-xl border border-border bg-card p-8 shadow-[0_24px_60px_-20px_rgba(26,25,21,0.4)]">
+                            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-xl border border-border bg-card p-6 sm:p-8 shadow-[0_24px_60px_-20px_rgba(26,25,21,0.4)]">
                             <button aria-label="Close" onClick={() => setOpen(false)}
-                                className="absolute right-4 top-4 cursor-pointer text-muted-foreground transition-colors hover:text-foreground">
+                                className="absolute right-2 top-2 grid h-11 w-11 cursor-pointer place-items-center text-muted-foreground transition-colors hover:text-foreground">
                                 <X size={18} />
                             </button>
                             <p className="font-serif text-2xl font-semibold tracking-tight">CortexAI</p>

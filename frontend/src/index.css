@@ -49,7 +49,12 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; max-width: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+#root { min-height: 100dvh; }
+img, video, iframe { max-width: 100%; }
+pre { overflow-x: auto; }
 body {
   font-family: var(--font-sans);
   background: var(--background);

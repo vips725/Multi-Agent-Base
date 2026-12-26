@@ -51,11 +51,11 @@ function BillingDrawer({ open, onClose }) {
                     animate={{ x: 0 }}
                     exit={{ x: "100%" }}
                     transition={{ duration: .25 }}
-                    className="fixed right-0 top-0 z-50 h-screen w-[380px] bg-card border-l border-border shadow-2xl flex flex-col"
+                    className="fixed right-0 top-0 z-50 h-[100dvh] w-full max-w-[380px] bg-card border-l border-border shadow-2xl flex flex-col"
 
                 >
 
-                    <div className='flex items-center justify-between p-5 border-b border-border'>
+                    <div className='flex items-center justify-between p-4 sm:p-5 border-b border-border'>
                         <div>
                             <div className='font-serif text-xl font-semibold text-foreground'>
                                 Billing
@@ -64,14 +64,14 @@ function BillingDrawer({ open, onClose }) {
                                 Plans & Credits
                             </div>
                         </div>
-                        <button onClick={onClose} className="w-9 h-9 rounded-lg bg-secondary hover:bg-secondary flex items-center justify-center"
+                        <button onClick={onClose} className="w-11 h-11 shrink-0 rounded-lg bg-secondary hover:bg-secondary flex items-center justify-center"
                         >
                             <X size={18} className="text-foreground/80" />
                         </button>
                     </div>
 
 
-                    <div className='p-5'>
+                    <div className='p-4 sm:p-5'>
                         <div className='rounded-xl bg-secondary/60 border border-border p-4'>
                             <div className='flex justify-between items-center'>
                                 <div>
@@ -111,19 +111,19 @@ function BillingDrawer({ open, onClose }) {
                         </div>
                     </div>
 
-                    <div className='px-5 flex-1 overflow-auto space-y-4'>
+                    <div className='px-4 sm:px-5 flex-1 overflow-y-auto space-y-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]'>
 
-                        <div className='rounded-xl border border-border bg-card p-5'>
+                        <div className='rounded-xl border border-border bg-card p-4 sm:p-5'>
                             <h3 className='font-serif text-lg font-semibold text-foreground'>Starter Plan</h3>
                             <p className='font-serif text-3xl font-semibold text-foreground mt-2'>₹199</p>
                             <p className='text-muted-foreground text-sm mt-1'>500 Credits</p>
-                            <button className='mt-4 w-full rounded-lg bg-primary hover:bg-primary/85 py-2.5 text-primary-foreground text-sm font-medium cursor-pointer' onClick={() => handleUpgrade("starter")}>Upgrade</button>
+                            <button className='mt-4 min-h-11 w-full rounded-lg bg-primary hover:bg-primary/85 py-2.5 text-primary-foreground text-sm font-medium cursor-pointer' onClick={() => handleUpgrade("starter")}>Upgrade</button>
                         </div>
-                        <div className='rounded-xl border border-border bg-card p-5'>
+                        <div className='rounded-xl border border-border bg-card p-4 sm:p-5'>
                             <h3 className='font-serif text-lg font-semibold text-foreground'>Pro Plan</h3>
                             <p className='font-serif text-3xl font-semibold text-foreground mt-2'>₹499</p>
                             <p className='text-muted-foreground text-sm mt-1'>1000 Credits</p>
-                            <button className='mt-4 w-full rounded-lg bg-primary hover:bg-primary/85 py-2.5 text-primary-foreground text-sm font-medium cursor-pointer' onClick={() => handleUpgrade("pro")}>Upgrade</button>
+                            <button className='mt-4 min-h-11 w-full rounded-lg bg-primary hover:bg-primary/85 py-2.5 text-primary-foreground text-sm font-medium cursor-pointer' onClick={() => handleUpgrade("pro")}>Upgrade</button>
                         </div>
                     </div>
 

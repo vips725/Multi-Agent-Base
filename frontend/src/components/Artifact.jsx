@@ -93,8 +93,8 @@ function Artifact() {
       <>
         {!collapsed ? <div className='flex flex-col h-full bg-card'>
 
-          <div className='h-14 px-4 border-b border-border flex items-center gap-3 shrink-0'>
-            <button className='flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer shrink-0' onClick={onClose ?? (() => setCollapsed(true))}>
+          <div className='min-h-14 px-3 sm:px-4 border-b border-border flex items-center gap-2 sm:gap-3 shrink-0'>
+            <button className='flex items-center justify-center w-10 h-10 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150 bg-transparent border-none cursor-pointer shrink-0' onClick={onClose ?? (() => setCollapsed(true))}>
               {onClose?<X size={15}/>:<PanelRightClose size={16} />}
             </button>
             <div className='flex items-center gap-2 flex-1 min-w-0'>
@@ -107,7 +107,7 @@ function Artifact() {
             <div className='flex items-center gap-1 shrink-0'>
               <button
                 onClick={handleCopy}
-                className='flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors duration-150 bg-transparent border-none cursor-pointer'
+                className='flex min-h-10 items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors duration-150 bg-transparent border-none cursor-pointer'
               >
                 {copied ? <Check size={15} /> : <Copy size={15} />}
               </button>
@@ -116,14 +116,14 @@ function Artifact() {
               <div className='flex items-center gap-1 bg-secondary/70 border border-border p-1 rounded-lg'>
                 <button
                   onClick={() => setTab("code")}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors duration-150
+                  className={`flex min-h-10 items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors duration-150
                   ${tab === "code" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   <Code2 size={11} /> Code
                 </button>
                 <button
                   onClick={() => setTab("preview")}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors duration-150
+                  className={`flex min-h-10 items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors duration-150
                   ${tab === "preview" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   <Eye size={11} /> Preview
@@ -136,7 +136,7 @@ function Artifact() {
               artifacts[0]?.files?.map((f, index) => (
                 <button
                   onClick={() => setActiveFile(index)}
-                  className={`px-4 py-2.5 text-[11px] font-medium whitespace-nowrap transition-colors duration-150 border-r border-border relative cursor-pointer bg-transparent   ${activeFile === index ? "text-[#b85c3e]" : "text-muted-foreground hover:text-foreground"}`}
+                  className={`min-h-11 px-4 py-2.5 text-[11px] font-medium whitespace-nowrap transition-colors duration-150 border-r border-border relative cursor-pointer bg-transparent   ${activeFile === index ? "text-[#b85c3e]" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {f?.name}
                   {activeFile === index && <div className='absolute bottom-0 left-0 right-0 h-[2px] bg-accent' />}
@@ -205,7 +205,7 @@ function Artifact() {
 
       <button
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed bottom-24 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary/85 text-primary-foreground text-[12px] font-medium shadow-lg  border-none cursor-pointer transition-colors duration-150"
+        className="lg:hidden fixed bottom-[max(6rem,calc(env(safe-area-inset-bottom)+5.5rem))] right-3 z-40 flex min-h-11 items-center gap-2 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary/85 text-primary-foreground text-[12px] font-medium shadow-lg  border-none cursor-pointer transition-colors duration-150"
 
       >
         <Code2 size={13} />
@@ -215,7 +215,7 @@ function Artifact() {
         {mobileOpen && <>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={() => setMobileOpen(false)} className="lg:hidden fixed inset-0 z-50 bg-[#1a1915]/40" />
 
-          <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.25, ease: "easeInOut" }} className="lg:hidden fixed inset-y-0 right-0 z-50 w-[88vw] max-w-[420px] border-l border-border overflow-hidden">
+          <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.25, ease: "easeInOut" }} className="lg:hidden fixed inset-y-0 right-0 z-50 h-[100dvh] w-full sm:w-[88vw] sm:max-w-[420px] border-l border-border overflow-hidden">
             <PanelContent onClose={()=>setMobileOpen(false)}/>
           </motion.div>
 

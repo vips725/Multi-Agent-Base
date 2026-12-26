@@ -153,10 +153,10 @@ function ChatInput() {
   ]
 
   return (
-    <div className='w-full overflow-hidden px-3 md:px-5 py-4 bg-transparent'>
-      <div className='mx-auto flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-card px-4 pt-3.5 pb-3 shadow-[0_2px_12px_rgba(26,25,21,0.05)] transition-colors focus-within:border-[#c9c4b2]'>
+    <div className='w-full shrink-0 overflow-hidden px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 bg-transparent md:px-5 md:pb-4'>
+      <div className='mx-auto flex w-full max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-card px-3 pt-3 pb-2.5 sm:px-4 sm:pt-3.5 sm:pb-3 shadow-[0_2px_12px_rgba(26,25,21,0.05)] transition-colors focus-within:border-[#c9c4b2]'>
 
-        <div className='flex w-[80%] gap-2 pr-2 flex-wrap'>
+        <div className='thin-scroll -mx-1 flex w-full gap-2 overflow-x-auto px-1 pb-1'>
           {agents.map((agent) => {
             const isActive = selectedAgent === agent.label
             const Icon = agent.icon
@@ -169,6 +169,7 @@ function ChatInput() {
             inline-flex
             items-center
             gap-1.5
+            min-h-10
             px-3
             py-2
             rounded-full
@@ -201,7 +202,7 @@ function ChatInput() {
         {
           selectedFile && <div className='my-3'>
 
-            <div className='inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/60 px-3 py-2'>
+            <div className='inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-secondary/60 px-3 py-2'>
               {
                 selectedFile?.type === "application/pdf" ? <FileText size={16}
 
@@ -211,7 +212,7 @@ function ChatInput() {
               }
 
               <div>
-                <p className='text-xs font-medium text-foreground'>
+                <p className='max-w-[160px] truncate text-xs font-medium text-foreground sm:max-w-[240px]'>
                   {selectedFile?.name}
                 </p>
                 <p className='text-[10px] text-muted-foreground'>
@@ -219,7 +220,7 @@ function ChatInput() {
                 </p>
 
               </div>
-              <button className='ml-2' onClick={() => { setSelectedFile(null); fileRef.current.value = "" }}><X size={14} className='text-muted-foreground hover:text-foreground' /></button>
+              <button aria-label='Remove file' className='ml-1 grid h-10 w-10 shrink-0 place-items-center' onClick={() => { setSelectedFile(null); fileRef.current.value = "" }}><X size={14} className='text-muted-foreground hover:text-foreground' /></button>
             </div>
 
 
@@ -231,8 +232,8 @@ function ChatInput() {
           placeholder='Message CortexAI…'
           onChange={(e) => setValue(e.target.value)}
           value={value}
-          className="w-full bg-transparent outline-none resize-none text-[15px] text-foreground placeholder:text-muted-foreground/70 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
-          rows={3}
+          className="w-full bg-transparent outline-none resize-none text-base sm:text-[15px] text-foreground placeholder:text-muted-foreground/70 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
+          rows={2}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (value.trim()) handleSendMessage() } }}
         />
         <div className='flex items-center justify-between'>
@@ -245,19 +246,19 @@ function ChatInput() {
               }
             }} />
 
-            <button className='flex items-center justify-center w-8 h-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent transition-all duration-150 bg-transparent cursor-pointer' onClick={() => fileRef.current.click()}>
+            <button className='flex items-center justify-center w-10 h-10 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent transition-all duration-150 bg-transparent cursor-pointer' onClick={() => fileRef.current.click()}>
               <Paperclip size={16} />
             </button>
             <button
               onClick={toggleMic}
-              className={`flex items-center justify-center w-8 h-8 rounded-lg  transition-all duration-150 cursor-pointer ${listening ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary" }`}>
+              className={`flex items-center justify-center w-10 h-10 rounded-lg  transition-all duration-150 cursor-pointer ${listening ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary" }`}>
              {listening?<Mic size={16} />:<MicOff size={16}/>} 
             </button>
           </div>
           <button
             disabled={!value && isLoading}
             onClick={handleSendMessage}
-            className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "bg-accent text-accent-foreground hover:bg-accent/90" : "bg-secondary text-muted-foreground/60 cursor-not-allowed"}`}>
+            className={`flex items-center justify-center w-10 h-10 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim() ? "bg-accent text-accent-foreground hover:bg-accent/90" : "bg-secondary text-muted-foreground/60 cursor-not-allowed"}`}>
           <Send size={15} />
         </button>
       </div>

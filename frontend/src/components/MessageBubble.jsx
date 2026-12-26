@@ -21,7 +21,7 @@ function MessageBubble({ role, content, images }) {
 
   return (
     <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
-      <div className={`w-fit max-w-[92vw] md:max-w-[72%]
+      <div className={`w-fit min-w-0 max-w-full sm:max-w-[85%] md:max-w-[72%]
   px-4 py-2.5 rounded-2xl
   break-words overflow-hidden
   leading-relaxed
@@ -40,7 +40,7 @@ function MessageBubble({ role, content, images }) {
                 onClick={() => setLightBox(img)}
                 loading="lazy"
                 onError={(e) => e.currentTarget.remove()}
-                className="w-40 h-28 rounded-xl object-cover border border-border cursor-zoom-in hover:opacity-90 transition"
+                className="h-28 w-[calc(50%-6px)] max-w-40 rounded-xl object-cover sm:w-40 border border-border cursor-zoom-in hover:opacity-90 transition"
 
               />
             ))}
@@ -96,7 +96,7 @@ function MessageBubble({ role, content, images }) {
               <a href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#b85c3e] underline underline-offset-2 inline-flex items-center gap-1"
+                className="text-[#b85c3e] underline underline-offset-2 break-all"
               >
                 {children}
                 <ExternalLink size={14} />
@@ -109,7 +109,7 @@ function MessageBubble({ role, content, images }) {
 
               if (!className) {
                 return (
-                  <code className='px-1.5 py-0.5 rounded bg-secondary font-mono text-[0.85em] text-[#9c4a2f]'>
+                  <code className='px-1.5 py-0.5 rounded bg-secondary font-mono text-[0.85em] text-[#9c4a2f] break-words'>
                     {value}
                   </code>
                 )
@@ -124,7 +124,7 @@ function MessageBubble({ role, content, images }) {
                     <span className='font-mono text-[11px] uppercase tracking-wide text-[#a8a499]'>
                       {language}
                     </span>
-                    <button className='flex cursor-pointer items-center gap-1 font-mono text-[11px] text-[#a8a499] hover:text-white' 
+                    <button className='flex min-h-10 cursor-pointer items-center gap-1 px-2 font-mono text-[11px] text-[#a8a499] hover:text-white' 
                     onClick={() => copyCode(value)}>
                       {
                         copiedCode == value ?
@@ -147,7 +147,7 @@ function MessageBubble({ role, content, images }) {
                       margin: 0,
                       padding: "16px",
                       background: "#1f1e1b",
-                      fontSize: "13px",
+                      fontSize: "12.5px", maxWidth: "100%", overflowX: "auto",
                     }}
 
                   >
@@ -166,7 +166,7 @@ function MessageBubble({ role, content, images }) {
                 onClick={() => setLightBox(src)}
                 loading="lazy"
                 onError={(e) => e.currentTarget.remove()}
-                className="w-40 h-28 rounded-xl object-cover border border-border cursor-zoom-in hover:opacity-90 transition"
+                className="h-28 w-[calc(50%-6px)] max-w-40 rounded-xl object-cover sm:w-40 border border-border cursor-zoom-in hover:opacity-90 transition"
               />
             )
           }
@@ -184,16 +184,16 @@ function MessageBubble({ role, content, images }) {
 
       </div>
       {lightBox &&
-        <div className='fixed inset-0 z-50 bg-[#1a1915]/80 flex items-center justify-center p-6'>
+        <div className='fixed inset-0 z-50 bg-[#1a1915]/80 flex items-center justify-center p-3 sm:p-6'>
           <button
-            className='absolute top-5 right-5 cursor-pointer text-white/80 hover:text-white bg-white/10 rounded-full p-2'
+            className='absolute top-3 right-3 grid h-11 w-11 place-items-center cursor-pointer text-white/80 hover:text-white bg-white/10 rounded-full'
             onClick={() => setLightBox(null)}
           >
             <X />
           </button>
           <img
             src={lightBox}
-            className="max-w-[90vw] max-h-[85vh] rounded-xl shadow-2xl object-contain"
+            className="max-w-full max-h-[85dvh] rounded-xl shadow-2xl object-contain"
 
           />
 
