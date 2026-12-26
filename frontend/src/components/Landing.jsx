@@ -370,8 +370,8 @@ export default function Landing({ onLogin }) {
                                 <X size={18} />
                             </button>
                             <p className="font-serif text-2xl font-semibold tracking-tight">CortexAI</p>
-                            <h2 className="mt-5 font-serif text-[28px] font-medium leading-tight tracking-tight">
-                                Welcome back
+                            <h2 className="mt-5 font-serif text-[28px] font-bold leading-tight tracking-tight">
+                                Greetings from Vipul
                             </h2>
                             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                                 Six agents are waiting. Continue with your Google account.
