@@ -190,6 +190,11 @@ export default function Landing({ onLogin }) {
                             <span className="italic text-accent">Six agents</span> behind it.
                         </motion.h1>
                         <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2}
+                            className="mt-4 flex items-center gap-2.5 font-serif text-lg italic text-foreground/80 sm:mt-5 sm:text-xl">
+                            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                            Built by Vips
+                        </motion.p>
+                        <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2}
                             className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
                             CortexAI reads each request and routes it to the right specialist —
                             coding, your documents, slides, images, the live web, or a plain
